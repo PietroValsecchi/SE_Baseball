@@ -32,7 +32,7 @@ class View:
         # TODO
 
         # Riga 1
-        self.dd_anno = ft.Dropdown(label="Anno", width=200, alignment=ft.alignment.top_left)
+        self.dd_anno = ft.Dropdown(label="Anno", width=200, alignment=ft.alignment.top_left, on_change=self.controller.prendi_squadre)
 
         row1 = ft.Row([ft.Container(self.txt_titolo, width=500),
                                ft.Container(None, width=0),
@@ -80,6 +80,7 @@ class View:
         )
 
         self.page.scroll = "adaptive"
+        self.controller.popola_dd()
         self.page.update()
 
     def cambia_tema(self, e):
